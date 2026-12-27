@@ -1,84 +1,41 @@
-# Cryptocurrency-Commodity Correlation Analysis
+<img src="docs/banner.webp" alt="Cryptocurrency and commodity correlation analysis">
 
-**Course:** FA-582  
-**Semester:** Fall 2025  
-**Group:** Group 7  
-**Members:** Jhanvi Damwani, Saketh Kanchi, Ajith Gangishetty
+# Cryptocurrency and Commodity Correlation
 
-## Project Overview
+This FA-582 group project asks whether changes in the relationship between cryptocurrency and commodity returns can identify market regimes.
 
-This project explores whether cryptocurrency-commodity correlations can act as market regime indicators. We analyze the dynamic relationships between cryptocurrencies (Bitcoin and Ethereum) and commodities (Gold and Crude Oil) from January 2020 to September 2024.
+![Rolling Bitcoin and gold return correlation](Submission/output/figures/Figure2_BTC_Gold_Correlation.png)
 
-## Project Structure
+## Data and method
 
-```
-FA582_Project/
-├── data/
-│   ├── raw/           # Raw data files from Yahoo Finance
-│   └── processed/     # Cleaned and processed datasets
-├── scripts/           # R analysis scripts
-│   ├── 01_data_collection.R
-│   ├── 02_data_preprocessing.R
-│   ├── 03_eda.R
-│   ├── 04_initial_analysis.R
-│   └── main_analysis.R
-├── output/
-│   └── figures/       # Generated visualizations
-├── reports/           # Progress report and final report
-├── setup.R            # Package installation and setup
-└── README.md          # This file
+The R scripts download Bitcoin and Ethereum prices and gold and crude oil futures prices from Yahoo Finance. They align returns, test for stationarity, and compare full-sample Pearson correlations with rolling correlations. The root analysis also tests each rolling correlation for significance and groups the results into regimes.
+
+## Main results
+
+- Bitcoin and Ethereum returns had a correlation of **0.835**. Crypto and commodity pairs ranged from **0.089 to 0.125** in the [full-sample correlation matrix](output/correlation_matrix.csv).
+- Bitcoin and gold had a mean rolling correlation of **0.103**, with a range from **−0.245 to 0.540** in the [rolling summary](output/rolling_correlation_summary.csv).
+- Bitcoin and gold had significant correlations in **28.21%** of the tested windows in the [significance results](output/correlation_significance_results.csv).
+
+## Run it
+
+From the repository root, with R installed:
+
+```sh
+Rscript scripts/main_analysis.R
 ```
 
-## Setup Instructions
+The driver loads [setup.R](setup.R) and runs data collection, preprocessing, exploratory analysis, and initial analysis. It needs internet access to fetch fresh prices. Run `Rscript scripts/05_advanced_analysis.R` separately after the initial analysis for the additional robustness checks.
 
-1. **Install R** (version 4.0 or higher recommended)
+## Project structure
 
-2. **Run the setup script** to install required packages:
-   ```r
-   source("setup.R")
-   ```
+- [data](data/) holds raw and processed series; [output](output/) holds result tables.
+- [scripts](scripts/) contains the analysis, and [reports](reports/) contains the course report.
+- [Submission](Submission/) preserves the submission ZIP and published figures. The root adds an advanced-analysis script, significance tests, regime tables, and report files. The joined dataset differs. The driver runs the same stages, with changes to formatting and its final message.
 
-3. **Execute the main analysis script**:
-   ```r
-   source("scripts/main_analysis.R")
-   ```
+## Limits
 
-   This will:
-   - Collect data from Yahoo Finance
-   - Preprocess the data
-   - Perform exploratory data analysis
-   - Generate all visualizations
-   - Create the progress report
+The results describe historical co-movement. They do not validate a market regime indicator out of sample.
 
-## Data Sources
+## Credits
 
-- **Yahoo Finance API**: Historical price data for cryptocurrencies and commodities
-- **Tickers**:
-  - BTC-USD (Bitcoin)
-  - ETH-USD (Ethereum)
-  - GC=F (Gold futures)
-  - CL=F (Crude oil futures)
-- **Time Period**: January 1, 2020 to September 30, 2024
-
-## Key Features
-
-- Data collection from Yahoo Finance API
-- Data preprocessing and feature engineering
-- Exploratory data analysis with summary statistics
-- Rolling correlation analysis
-- Statistical testing
-- Comprehensive visualizations
-
-## Output Files
-
-- Raw data: `data/raw/*.csv`
-- Processed data: `data/processed/*.csv`
-- Figures: `output/figures/*.png`
-- Progress Report: `reports/progress_report.pdf`
-
-## Notes
-
-- Ensure internet connection for data collection
-- Data collection may take a few minutes
-- All scripts are designed to be run sequentially via `main_analysis.R`
-
+Jhanvi Damwani, Saketh Kanchi, and Ajith Gangishetty. Historical prices from Yahoo Finance.
